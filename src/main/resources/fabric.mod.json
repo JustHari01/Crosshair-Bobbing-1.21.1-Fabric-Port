@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "xbob",
+  "version": "1.0.0+1.21.1",
+  "name": "Crosshair Bobbing (UNOFFICIAL)",
+  "description": "Brings your held-item, movement and attack animations to the crosshair.",
+  "authors": ["Krash220", "JustHari01"],
+  "license": "GPL-3.0-only",
+  "icon": "assets/xbob/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["krash220.xbob.XBobClient"],
+    "modmenu": ["krash220.xbob.game.api.Config$ModMenu"]
+  },
+  "mixins": ["mixin.xbob.json"],
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "~1.21.1",
+    "java": ">=21"
+  },
+  "suggests": {
+    "fabric-api": "*",
+    "modmenu": "*",
+    "cameraoverhaul": "*"
+  }
+}
