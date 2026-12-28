@@ -1,0 +1,15 @@
+{
+    "modmenu.nameTranslation.crosshairbobbing_unofficial": "准星摇晃",
+    "modmenu.descriptionTranslation.crosshairbobbing_unofficial": "令准星跟随视角摇晃。",
+    "crosshairbobbing_unofficial.config.title": "准星摇晃 配置",
+    "crosshairbobbing_unofficial.config.bob": "跟随视角摇晃",
+    "crosshairbobbing_unofficial.config.sneak": "潜行动画",
+    "crosshairbobbing_unofficial.config.item": "物品切换动画",
+    "crosshairbobbing_unofficial.config.aim": "瞄准动画",
+    "crosshairbobbing_unofficial.config.spear": "三叉戟激流动画",
+    "crosshairbobbing_unofficial.config.xbow": "弩蓄力动画",
+    "crosshairbobbing_unofficial.config.eat": "食物使用动画",
+    "crosshairbobbing_unofficial.config.atk": "攻击动画",
+    "crosshairbobbing_unofficial.config.value.enable": "启用",
+    "crosshairbobbing_unofficial.config.value.disable": "禁用"
+}

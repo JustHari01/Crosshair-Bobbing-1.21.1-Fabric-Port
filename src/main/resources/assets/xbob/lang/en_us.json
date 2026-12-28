@@ -1,0 +1,13 @@
+{
+    "crosshairbobbing_unofficial.config.title": "Crosshair Bobbing Configuration",
+    "crosshairbobbing_unofficial.config.bob": "Following View-bobbing",
+    "crosshairbobbing_unofficial.config.sneak": "Sneaking Animation",
+    "crosshairbobbing_unofficial.config.item": "Changing Item Animation",
+    "crosshairbobbing_unofficial.config.aim": "Aiming Animation",
+    "crosshairbobbing_unofficial.config.spear": "Trident Animation",
+    "crosshairbobbing_unofficial.config.xbow": "Crossbow Animation",
+    "crosshairbobbing_unofficial.config.eat": "Eating Animation",
+    "crosshairbobbing_unofficial.config.atk": "Attacking Animation",
+    "crosshairbobbing_unofficial.config.value.enable": "Enabled",
+    "crosshairbobbing_unofficial.config.value.disable": "Disabled"
+}

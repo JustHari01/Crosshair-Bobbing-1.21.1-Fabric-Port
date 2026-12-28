@@ -1,0 +1,15 @@
+{
+    "modmenu.nameTranslation.crosshairbobbing_unofficial": "準心搖擺",
+    "modmenu.descriptionTranslation.crosshairbobbing_unofficial": "令準心跟隨視角搖擺。",
+    "crosshairbobbing_unofficial.config.title": "準心搖擺 設定",
+    "crosshairbobbing_unofficial.config.bob": "跟隨視角搖擺",
+    "crosshairbobbing_unofficial.config.sneak": "潛行動畫",
+    "crosshairbobbing_unofficial.config.item": "物品切換動畫",
+    "crosshairbobbing_unofficial.config.aim": "瞄準動畫",
+    "crosshairbobbing_unofficial.config.spear": "三叉戟激流動畫",
+    "crosshairbobbing_unofficial.config.xbow": "弩蓄力動畫",
+    "crosshairbobbing_unofficial.config.eat": "食物使用動畫",
+    "crosshairbobbing_unofficial.config.atk": "攻擊動畫",
+    "crosshairbobbing_unofficial.config.value.enable": "啓用",
+    "crosshairbobbing_unofficial.config.value.disable": "禁用"
+}

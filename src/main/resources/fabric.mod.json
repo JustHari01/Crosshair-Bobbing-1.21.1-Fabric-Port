@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "crosshairbobbing_unofficial",
+  "version": "${version}",
+  "name": "Crosshair Bobbing (UNOFFICIAL)",
+  "description": "A Fabric 1.21.1 port of Crosshair Bobbing by Krash220.",
+  "authors": ["JustHari01", "Krash220 (original author)"],
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/xbob",
+    "sources": "https://github.com/JustHari01/Crosshair-Bobbing-1.21.1-Fabric-Port"
+  },
+  "license": "GPL-3.0-only",
+  "icon": "assets/xbob/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["krash220.xbob.platform.FabricLoader"],
+    "modmenu": ["krash220.xbob.game.api.Config\u0024ModMenu"]
+  },
+  "mixins": ["xbob.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~${mc_version}",
+    "java": ">=21"
+  },
+  "suggests": {
+    "modmenu": ">=11.0.0"
+  }
+}
