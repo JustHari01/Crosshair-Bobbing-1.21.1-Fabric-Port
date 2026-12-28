@@ -7,12 +7,14 @@ An unofficial client-side port of [Crosshair Bobbing by Krash220](https://www.cu
 - Moves the crosshair with enabled view bobbing and camera tilt.
 - Adds crosshair animations for sneaking, changing held items, bow and trident use, crossbow charging, eating and drinking, attacks, and critical hits.
 - Includes the original toggleable settings through Mod Menu. Without Mod Menu, settings remain available in `config/xbob.json`.
+- Keeps Camera Overhaul integration optional and loads its callback reflectively when a compatible version is present.
 
 ## Requirements
 
 - Minecraft 1.21.1
 - Fabric Loader 0.15 or newer
 - Java 21 or newer
+- Fabric API is not required by the port itself.
 - Mod Menu is optional and only required for the settings screen.
 
 ## Upstream and license
@@ -25,6 +27,6 @@ This is an unofficial compatibility port and is not affiliated with or endorsed 
 
 Run `gradlew.bat build` with Java 21. The remapped mod JAR is written to `build/libs/`.
 
-The 1.21.1 client integration was adapted from the upstream Fabric 1.20.2 implementation. The optional Camera Overhaul callback is not available on this Fabric 1.21.1 target; native Minecraft view bobbing and camera tilt remain supported.
+The 1.21.1 client integration was adapted from the upstream Fabric 1.20.2 implementation. Camera Overhaul remains optional: when its callback API is absent or incompatible, the port disables that integration and keeps native Minecraft view bobbing and camera tilt.
 
 Porting and compatibility work were completed with AI assistance.

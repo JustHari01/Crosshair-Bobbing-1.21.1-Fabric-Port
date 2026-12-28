@@ -1,5 +1,8 @@
 package krash220.xbob.game.api;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+
 import krash220.xbob.game.api.math.MatrixStack;
 import krash220.xbob.mixin.GameRendererAccessor;
 import net.minecraft.client.MinecraftClient;
@@ -40,8 +43,57 @@ public class Render {
         }
     }
 
+    private static Boolean cameraOverhaulAvailable = null;
+
     public static void modCamera(MatrixStack mat) {
-        // Camera Overhaul has no compatible Fabric 1.21.1 release; native view bobbing remains supported.
+        if (cameraOverhaulAvailable == null) {
+            try {
+                Class.forName("mirsario.cameraoverhaul.core.callbacks.ModifyCameraTransformCallback", false, Render.class.getClassLoader());
+                cameraOverhaulAvailable = true;
+            } catch (ClassNotFoundException | LinkageError e) {
+                cameraOverhaulAvailable = false;
+            }
+        }
+
+        if (!cameraOverhaulAvailable.booleanValue()) {
+            return;
+        }
+
+        try {
+            ClassLoader loader = Render.class.getClassLoader();
+            Class<?> callbackClass = Class.forName("mirsario.cameraoverhaul.core.callbacks.ModifyCameraTransformCallback", true, loader);
+            Class<?> transformClass = Class.forName("mirsario.cameraoverhaul.core.structures.Transform", true, loader);
+            Object event = callbackClass.getField("EVENT").get(null);
+            Object invoker = event.getClass().getMethod("invoker").invoke(event);
+            Object transform = transformClass.getDeclaredConstructor().newInstance();
+
+            Method callback = null;
+            for (Method method : invoker.getClass().getMethods()) {
+                if (method.getName().equals("ModifyCameraTransform") && method.getParameterCount() == 2) {
+                    callback = method;
+                    break;
+                }
+            }
+
+            if (callback == null) {
+                cameraOverhaulAvailable = false;
+                return;
+            }
+
+            Object result = callback.invoke(invoker, new Object[] {null, transform});
+            Field eulerField = result.getClass().getField("eulerRot");
+            Object euler = eulerField.get(result);
+
+            mat.rotate(readRotation(euler, "z"), 0, 0, 1);
+            mat.rotate(readRotation(euler, "x"), 1, 0, 0);
+            mat.rotate(readRotation(euler, "y"), 0, 1, 0);
+        } catch (ReflectiveOperationException | LinkageError e) {
+            cameraOverhaulAvailable = false;
+        }
+    }
+
+    private static float readRotation(Object vector, String axis) throws ReflectiveOperationException {
+        return ((Number) vector.getClass().getField(axis).get(vector)).floatValue();
     }
 
     public static void updateCameraMatrix(MatrixStack mat, float partialTicks) {
