@@ -2,6 +2,10 @@
 
 An unofficial client-side port of [Crosshair Bobbing by Krash220](https://www.curseforge.com/minecraft/mc-mods/xbob) for Minecraft 1.21.1 and Fabric.
 
+## Alpha 2
+
+Replace the Alpha 1 JAR with version 1.0.1. This fixes a recursive call to GameRenderer.getFov observed in a Fabric Loom client. An isolated 1.21.1 client entered a world and recorded changing crosshair transforms during scripted movement, sneaking and item switching. Optional integrations and multiplayer remain untested.
+
 ## Features
 
 - Moves the crosshair with enabled view bobbing and camera tilt.

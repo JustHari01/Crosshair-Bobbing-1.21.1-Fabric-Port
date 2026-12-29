@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1+mc1.21.1
+
+- Give the FOV, view bobbing, hurt tilt and shield invokers distinct names to prevent recursion when running under named mappings.
+- Report the Minecraft version in the startup log.
+
 ## 1.0.0+mc1.21.1
 
 - Ported Crosshair Bobbing to Fabric 1.21.1.

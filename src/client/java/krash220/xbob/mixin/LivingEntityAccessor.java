@@ -14,5 +14,5 @@ public interface LivingEntityAccessor {
     int getRiptideTicks();
 
     @Invoker("blockedByShield")
-    boolean blockedByShield(DamageSource source);
+    boolean xbob$invokeBlockedByShield(DamageSource source);
 }

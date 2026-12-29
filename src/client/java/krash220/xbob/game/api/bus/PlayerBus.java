@@ -22,7 +22,7 @@ public class PlayerBus {
         if (entity.getWorld().isClient) {
             if (!entity.isInvulnerableTo(source) && !entity.isDead()) {
                 if (source.getAttacker() == MinecraftClient.getInstance().player) {
-                    damage = (source.getSource() == source.getAttacker() ? damage : 1.0f) * (((LivingEntityAccessor) entity).blockedByShield(source) ?  0 : 1);
+                    damage = (source.getSource() == source.getAttacker() ? damage : 1.0f) * (((LivingEntityAccessor) entity).xbob$invokeBlockedByShield(source) ?  0 : 1);
 
                     for (Consumer<Float> handler : attack) {
                         handler.accept(damage);

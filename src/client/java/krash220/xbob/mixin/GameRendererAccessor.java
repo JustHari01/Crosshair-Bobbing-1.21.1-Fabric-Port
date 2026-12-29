@@ -15,11 +15,11 @@ public interface GameRendererAccessor {
     int getTicks();
 
     @Invoker("tiltViewWhenHurt")
-    void tiltViewWhenHurt(MatrixStack mat, float partialTicks);
+    void xbob$invokeTiltViewWhenHurt(MatrixStack mat, float partialTicks);
 
     @Invoker("bobView")
-    void bobView(MatrixStack mat, float partialTicks);
+    void xbob$invokeBobView(MatrixStack mat, float partialTicks);
 
     @Invoker("getFov")
-    double getFov(Camera camera, float tickDelta, boolean changingFov);
+    double xbob$invokeGetFov(Camera camera, float tickDelta, boolean changingFov);
 }

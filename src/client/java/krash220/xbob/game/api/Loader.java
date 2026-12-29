@@ -9,7 +9,7 @@ public class Loader {
     }
 
     public static String getVersion() {
-        return FabricLoader.getInstance().getModContainer("fabricloader")
+        return FabricLoader.getInstance().getModContainer("minecraft")
                 .map(container -> container.getMetadata().getVersion().getFriendlyString())
                 .orElse("unknown");
     }

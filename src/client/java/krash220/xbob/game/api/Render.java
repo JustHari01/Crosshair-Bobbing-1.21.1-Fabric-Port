@@ -37,9 +37,9 @@ public class Render {
     public static void bobView(MatrixStack mat, float partialTicks) {
         MinecraftClient mc = MinecraftClient.getInstance();
 
-        ((GameRendererAccessor) mc.gameRenderer).tiltViewWhenHurt(mat.mat, partialTicks);
+        ((GameRendererAccessor) mc.gameRenderer).xbob$invokeTiltViewWhenHurt(mat.mat, partialTicks);
         if (mc.options.getBobView().getValue().booleanValue()) {
-            ((GameRendererAccessor) mc.gameRenderer).bobView(mat.mat, partialTicks);
+            ((GameRendererAccessor) mc.gameRenderer).xbob$invokeBobView(mat.mat, partialTicks);
         }
     }
 
@@ -99,7 +99,7 @@ public class Render {
     public static void updateCameraMatrix(MatrixStack mat, float partialTicks) {
         MinecraftClient mc = MinecraftClient.getInstance();
 
-        mat.mat.multiplyPositionMatrix(mc.gameRenderer.getBasicProjectionMatrix(((GameRendererAccessor) mc.gameRenderer).getFov(mc.gameRenderer.getCamera(), partialTicks, true)));
+        mat.mat.multiplyPositionMatrix(mc.gameRenderer.getBasicProjectionMatrix(((GameRendererAccessor) mc.gameRenderer).xbob$invokeGetFov(mc.gameRenderer.getCamera(), partialTicks, true)));
     }
 
     @SuppressWarnings("resource")
