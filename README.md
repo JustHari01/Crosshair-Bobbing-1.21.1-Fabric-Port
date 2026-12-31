@@ -33,4 +33,3 @@ Run `gradlew.bat build` with Java 21. The remapped mod JAR is written to `build/
 
 The 1.21.1 client integration was adapted from the upstream Fabric 1.20.2 implementation. Camera Overhaul remains optional: when its callback API is absent or incompatible, the port disables that integration and keeps native Minecraft view bobbing and camera tilt.
 
-Porting and compatibility work were completed with AI assistance.
